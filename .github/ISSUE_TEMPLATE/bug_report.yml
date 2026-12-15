@@ -1,0 +1,66 @@
+name: Bug Report
+description: Report a reproducible bug, regression, or unexpected behavior.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please verify this is not a duplicate issue and do **not** include secrets or sensitive credentials in logs.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear and concise summary of the bug.
+      placeholder: Describe the unexpected behavior...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Minimal steps required to reproduce the issue.
+      value: |
+        1. Run '...'
+        2. Pass input '...'
+        3. Observe error '...'
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs, stack traces, or screenshots
+      description: Paste formatted output (redact tokens, keys, and local credentials).
+      render: shell
+    validations:
+      required: false
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, runtime/language version (Python/Node), and commit SHA or release version.
+      placeholder: "e.g., Windows 11 / Ubuntu 24.04, Python 3.12, commit abc1234"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submission checks
+      options:
+        - label: I searched existing issues to confirm this is not a duplicate.
+          required: true
+        - label: I confirmed no secrets or private tokens are included in this report.
+          required: true
